@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Web Chat — Web Interface (`ai-web-chat-webPart`)
+
+The **Next.js + TypeScript** frontend for **[AI Web Chat](https://github.com/Denys1209/AI-web-chat)** — a fully local, vision-capable LLM chat application powered by **Gemma 4**, an ASP.NET Core Web API, and a Python gRPC inference server.
+
+> **Backend & Inference Repository:** [Denys1209/AI-web-chat](https://github.com/Denys1209/AI-web-chat) · **YouTube Series:** [@blackFoxiCode](https://www.youtube.com/@blackFoxiCode)
+
+---
+
+## Features
+
+- **Authentication:** User registration (`/register`) and JWT-backed sign-in (`/login`) with protected conversation routes.
+- **Multi-Thread Chat History:** Create, switch between, and revisit persistent conversations (`/user/threads` and `/user/threads/[id]`).
+- **Token-by-Token Streaming:** Consumes Server-Sent Events (SSE) from the ASP.NET Core backend for real-time streamed responses.
+- **Vision / Image Attachments:** Upload images (`JPEG`, `PNG`, `WebP`) alongside prompts to ask the local Gemma 4 model about photos.
+- **Modern Accessible UI:** Built with **Next.js App Router**, **shadcn/ui**, **Base UI**, **Tailwind CSS**, and **Lucide Icons**.
+
+---
+
+## Routes
+
+| Route | Purpose |
+| :--- | :--- |
+| `/` | Landing / entry redirect |
+| `/login` | User sign-in page |
+| `/register` | New account registration page |
+| `/user/threads` | Authenticated user's conversation list |
+| `/user/threads/[id]` | Active chat thread with SSE streaming and image attachments |
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js (App Router), React, TypeScript
+- **UI & Styling:** shadcn/ui, `@base-ui/react`, Tailwind CSS, `class-variance-authority`, Lucide Icons
+
+---
 
 ## Getting Started
 
-First, run the development server:
+Make sure the **[AI-web-chat](https://github.com/Denys1209/AI-web-chat)** Python gRPC server (`localhost:50051`) and ASP.NET Core Web API (`localhost:5000`) are running first.
 
 ```bash
+git clone https://github.com/Denys1209/ai-web-chat-webPart.git
+cd ai-web-chat-webPart
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open **`http://localhost:3000`** in your browser.
